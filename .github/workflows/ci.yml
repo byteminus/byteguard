@@ -18,3 +18,11 @@ jobs:
         run: cargo +${{ matrix.rust }} test --locked --all-targets
       - name: Build release
         run: cargo +${{ matrix.rust }} build --locked --release
+      - name: Check Laravel Rust inventory example
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -m unittest discover -s examples/laravel-rust -v
+          current_inventory="$(mktemp)"
+          python3 examples/laravel-rust/export_inventory.py examples/laravel-rust/routes.json examples/laravel-rust/current-access.tsv > "$current_inventory"
+          ./target/release/byteguard examples/laravel-rust/reviewed-policy.tsv "$current_inventory"

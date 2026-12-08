@@ -1,0 +1,6 @@
+# Independently reviewed example baseline.
+GET	/health	public
+GET	/orders	authenticated
+HEAD	/health	public
+HEAD	/orders	authenticated
+POST	/orders	policy:orders.create

@@ -1,0 +1,23 @@
+[
+  {
+    "methods": ["GET", "HEAD"],
+    "uri": "/orders",
+    "domain": null,
+    "handler": "orders::index",
+    "middleware": ["auth"]
+  },
+  {
+    "methods": ["POST"],
+    "uri": "/orders",
+    "domain": null,
+    "handler": "orders::store",
+    "middleware": ["auth"]
+  },
+  {
+    "methods": ["GET", "HEAD"],
+    "uri": "/health",
+    "domain": null,
+    "handler": "framework health check",
+    "middleware": []
+  }
+]

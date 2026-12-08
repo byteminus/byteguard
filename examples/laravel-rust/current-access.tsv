@@ -1,0 +1,6 @@
+# Current declarations maintained and reviewed with the application routes.
+GET	/orders	authenticated
+POST	/orders	policy:orders.create
+GET	/health	public
+HEAD	/health	public
+HEAD	/orders	authenticated

@@ -1,6 +1,6 @@
 [package]
 name = "byteminus-guard"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.70"
 description = "Deterministic route authorization policy regression checks"
