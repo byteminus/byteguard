@@ -1,11 +1,16 @@
 [package]
 name = "byteminus-guard"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 rust-version = "1.70"
 description = "Deterministic route authorization policy regression checks"
 license = "MIT"
-publish = false
+publish = ["crates-io"]
+repository = "https://github.com/byteminus/byteguard"
+homepage = "https://byteminus.github.io/laravel-rust-packages/"
+readme = "README.md"
+keywords = ["authorization", "audit", "laravel", "ci"]
+categories = ["command-line-utilities", "development-tools"]
 
 [lib]
 name = "byteguard"
