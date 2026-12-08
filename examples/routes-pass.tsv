@@ -1,0 +1,4 @@
+# Current inventory
+POST	/orders	policy:orders.create
+GET	/health	public
+GET	/orders	authenticated

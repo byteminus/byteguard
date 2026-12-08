@@ -1,0 +1,20 @@
+name: Rust checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        rust: [stable, '1.70.0']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: rustup toolchain install "${{ matrix.rust }}" --profile minimal
+      - name: Run tests
+        run: cargo +${{ matrix.rust }} test --locked --all-targets
+      - name: Build release
+        run: cargo +${{ matrix.rust }} build --locked --release

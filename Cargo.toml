@@ -1,0 +1,18 @@
+[package]
+name = "byteminus-guard"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Deterministic route authorization policy regression checks"
+license = "MIT"
+publish = false
+
+[lib]
+name = "byteguard"
+path = "src/lib.rs"
+
+[[bin]]
+name = "byteguard"
+path = "src/main.rs"
+
+[dependencies]

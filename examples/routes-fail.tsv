@@ -1,0 +1,4 @@
+# Simulated regression
+GET	/health	public
+POST	/orders	public
+GET	/admin	public

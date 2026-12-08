@@ -1,0 +1,4 @@
+# METHOD	PATH	ACCESS
+GET	/health	public
+GET	/orders	authenticated
+POST	/orders	policy:orders.create
