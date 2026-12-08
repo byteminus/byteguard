@@ -69,7 +69,7 @@ fn main() -> Result<(), byteguard::ParseError> {
 
 ## Status and limitations
 
-This is an experimental Byteminus package. It compares declared authorization and depends on the completeness of the current inventory. Runtime enforcement, changes inside a policy, and tenant isolation require separate checks. Do not treat a passing comparison as evidence that an application is secure.
+ByteGuard checks declared route policy against an explicit inventory and depends on the completeness of that inventory. Runtime enforcement, changes inside a policy, and tenant isolation require separate checks. Do not treat a passing comparison as evidence that an application is secure.
 
 [GitHub Actions](https://github.com/byteminus/byteguard/actions) verifies the Rust tests on stable and Rust 1.70 and exercises the example export through the ByteGuard CLI. Releases are available on GitHub. Publishing to crates.io is disabled.
 
