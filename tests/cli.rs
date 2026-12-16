@@ -7,7 +7,8 @@ fn clean_inventory_returns_zero() {
     let output = Command::new(env!("CARGO_BIN_EXE_byteguard"))
         .arg(root.join("examples/policy.tsv"))
         .arg(root.join("examples/routes-pass.tsv"))
-        .output().unwrap();
+        .output()
+        .unwrap();
     assert_eq!(output.status.code(), Some(0));
     assert!(String::from_utf8_lossy(&output.stdout).contains("OK: 3"));
 }
@@ -18,7 +19,8 @@ fn drift_returns_one_and_explains_change() {
     let output = Command::new(env!("CARGO_BIN_EXE_byteguard"))
         .arg(root.join("examples/policy.tsv"))
         .arg(root.join("examples/routes-fail.tsv"))
-        .output().unwrap();
+        .output()
+        .unwrap();
     assert_eq!(output.status.code(), Some(1));
     assert!(String::from_utf8_lossy(&output.stdout).contains("CHANGED POST /orders"));
 }
@@ -29,13 +31,16 @@ fn unreadable_input_returns_two() {
     let output = Command::new(env!("CARGO_BIN_EXE_byteguard"))
         .arg(root.join("examples/policy.tsv"))
         .arg(root.join("examples/does-not-exist.tsv"))
-        .output().unwrap();
+        .output()
+        .unwrap();
     assert_eq!(output.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&output.stderr).contains("byteguard:"));
 }
 
 #[test]
 fn missing_arguments_returns_two() {
-    let output = Command::new(env!("CARGO_BIN_EXE_byteguard")).output().unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_byteguard"))
+        .output()
+        .unwrap();
     assert_eq!(output.status.code(), Some(2));
 }

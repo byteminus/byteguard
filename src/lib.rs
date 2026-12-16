@@ -75,7 +75,9 @@ impl RouteKey {
             || path.chars().any(|c| c.is_whitespace() || c.is_control())
             || path.chars().any(|c| matches!(c, '?' | '#' | '\\'))
         {
-            return Err("path must be an absolute route template without query, fragment, or whitespace");
+            return Err(
+                "path must be an absolute route template without query, fragment, or whitespace",
+            );
         }
         Ok(Self {
             method: method.to_owned(),
@@ -164,8 +166,14 @@ impl Inventory {
 /// A difference from the reviewed authorization policy.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Finding {
-    Missing { route: RouteKey, expected: Access },
-    Undeclared { route: RouteKey, actual: Access },
+    Missing {
+        route: RouteKey,
+        expected: Access,
+    },
+    Undeclared {
+        route: RouteKey,
+        actual: Access,
+    },
     Changed {
         route: RouteKey,
         expected: Access,
