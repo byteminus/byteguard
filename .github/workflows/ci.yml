@@ -14,6 +14,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install toolchain
         run: rustup toolchain install "${{ matrix.rust }}" --profile minimal
+      - name: Check formatting
+        if: matrix.rust == 'stable'
+        run: |
+          rustup component add --toolchain stable rustfmt
+          cargo +stable fmt --check
       - name: Run tests
         run: cargo +${{ matrix.rust }} test --locked --all-targets
       - name: Build release
